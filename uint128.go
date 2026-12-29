@@ -178,8 +178,8 @@ func (u Uint128) Mul(v Uint128) Uint128 {
 	p0, p1 := bits.Mul64(u.Hi, v.Lo)
 	p2, p3 := bits.Mul64(u.Lo, v.Hi)
 	hi, c0 := bits.Add64(hi, p1, 0)
-	hi, c1 := bits.Add64(hi, p3, c0)
-	if (u.Hi != 0 && v.Hi != 0) || p0 != 0 || p2 != 0 || c1 != 0 {
+	hi, c1 := bits.Add64(hi, p3, 0)
+	if (u.Hi != 0 && v.Hi != 0) || p0 != 0 || p2 != 0 || c0 != 0 || c1 != 0 {
 		panic("overflow")
 	}
 	return Uint128{lo, hi}

@@ -215,6 +215,8 @@ func TestOverflowAndUnderflow(t *testing.T) {
 	checkPanic(func() { _ = x.Mul(y) }, "overflow")
 	checkPanic(func() { _ = New(0, 10).Mul(New(0, 10)) }, "overflow")
 	checkPanic(func() { _ = New(0, 1).Mul(New(0, 1)) }, "overflow")
+	checkPanic(func() { _ = New(math.MaxUint64, 1).Mul(From64(math.MaxUint64)) }, "overflow")
+	checkPanic(func() { _ = From64(math.MaxUint64).Mul(New(math.MaxUint64, 1)) }, "overflow")
 	checkPanic(func() { _ = x.Mul64(math.MaxInt64) }, "overflow")
 }
 
