@@ -461,8 +461,13 @@ func FromBig(i *big.Int) (u Uint128) {
 
 // FromString parses s as a Uint128 value.
 func FromString(s string) (u Uint128, err error) {
-	_, err = fmt.Sscan(s, &u)
-	return
+	var rest string
+	if n, err := fmt.Sscan(s, &u, &rest); n == 0 {
+		return Zero, err
+	} else if n > 1 {
+		return Zero, fmt.Errorf("unexpected text after value: %q", rest)
+	}
+	return u, nil
 }
 
 // MarshalText implements encoding.TextMarshaler.
@@ -472,6 +477,10 @@ func (u Uint128) MarshalText() ([]byte, error) {
 
 // UnmarshalText implements encoding.TextUnmarshaler.
 func (u *Uint128) UnmarshalText(b []byte) error {
-	_, err := fmt.Sscan(string(b), u)
-	return err
+	v, err := FromString(string(b))
+	if err != nil {
+		return err
+	}
+	*u = v
+	return nil
 }
