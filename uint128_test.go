@@ -314,6 +314,17 @@ func TestString(t *testing.T) {
 	if _, err := FromString("340282366920938463463374607431768211456"); err == nil {
 		t.Fatal("expected error when parsing max+1")
 	}
+	for _, s := range []string{"", "x", "5x", "5 6", "5.7", "12,000"} {
+		if u, err := FromString(s); err == nil {
+			t.Fatalf("expected error when parsing %q, got %v", s, u)
+		}
+	}
+	// Surrounding whitespace is allowed
+	if u, err := FromString(" 5\n"); err != nil {
+		t.Fatal(err)
+	} else if !u.Equals64(5) {
+		t.Fatalf("expected 5, got %v", u)
+	}
 }
 
 func BenchmarkArithmetic(b *testing.B) {
@@ -566,5 +577,8 @@ func TestMarshalText(t *testing.T) {
 	}
 	if !test2.Foo.Equals(test.Foo) || !test2.Bar.Equals(*test.Bar) {
 		t.Fatalf("mismatch:\n%v !=\n%v", test2, test)
+	}
+	if err := json.Unmarshal([]byte(`{"Foo":"5.7"}`), &test2); err == nil {
+		t.Fatalf("expected error when unmarshalling 5.7, got %v", test2.Foo)
 	}
 }
