@@ -193,6 +193,18 @@ func TestArithmetic(t *testing.T) {
 	}
 }
 
+func TestNot(t *testing.T) {
+	for _, x := range []Uint128{Zero, Max, New(1, 1<<63), New(0x0123456789abcdef, 0x5555555555555555)} {
+		got := x.Not()
+		if want := x.Xor(Max); got != want {
+			t.Errorf("Not(%v) = %v, want %v", x, got, want)
+		}
+		if got.Not() != x {
+			t.Errorf("Not(Not(%v)) did not return the original value", x)
+		}
+	}
+}
+
 func TestOverflowAndUnderflow(t *testing.T) {
 	x := Max
 	y := New(10, 10)
