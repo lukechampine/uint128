@@ -100,6 +100,11 @@ func (u Uint128) Xor64(v uint64) Uint128 {
 	return Uint128{u.Lo ^ v, u.Hi ^ 0}
 }
 
+// Not returns ^u, the bitwise complement of u.
+func (u Uint128) Not() Uint128 {
+	return Uint128{^u.Lo, ^u.Hi}
+}
+
 // Add returns u+v.
 func (u Uint128) Add(v Uint128) Uint128 {
 	lo, carry := bits.Add64(u.Lo, v.Lo, 0)
